@@ -1,0 +1,76 @@
+soc_code,occupation,adoption_rate,number_observations
+11-1000,Top Executives,0.76297,678
+15-1200,Computer Occupations,0.74226,1138
+21-2000,Religious Workers,0.73013,25
+11-3000,Operations Specialties Managers,0.72357,989
+19-1000,Life Scientists,0.68947,30
+25-1000,Postsecondary Teachers,0.61817,145
+13-2000,Financial Specialists,0.61685,360
+41-9000,Other Sales and Related Workers,0.57351,185
+27-3000,Media and Communication Workers,0.55899,120
+13-1000,Business Operations Specialists,0.55593,469
+47-5000,Extraction Workers,0.54863,28
+17-2000,Engineers,0.53513,175
+11-9000,Other Management Occupations,0.53499,1075
+27-4000,Media and Communication Equipment Workers,0.53493,25
+51-1000,Supervisors of Production Workers,0.53437,51
+19-3000,Social Scientists and Related Workers,0.52099,44
+25-9000,Other Educational Instruction and Library Occupations,0.49205,113
+27-1000,Art and Design Workers,0.49068,187
+25-3000,Other Teachers and Instructors,0.48090,113
+23-2000,Legal Support Workers,0.47104,47
+15-2000,Mathematical Science Occupations,0.47084,45
+19-2000,Physical Scientists,0.46620,27
+47-4000,Other Construction and Related Workers,0.46150,28
+53-1000,Supervisors of Transportation and Material Moving Workers,0.45831,39
+47-1000,Supervisors of Construction and Extraction Workers,0.45510,47
+29-1000,Healthcare Diagnosing or Treating Practitioners,0.42742,451
+41-1000,Supervisors of Sales Workers,0.42033,131
+51-9000,Other Production Occupations,0.41868,240
+43-3000,Financial Clerks,0.41011,165
+43-1000,Supervisors of Office and Administrative Support Workers,0.37763,60
+43-6000,Secretaries and Administrative Assistants,0.36509,204
+51-2000,Assemblers and Fabricators,0.35759,68
+43-4000,Information and Record Clerks,0.33262,362
+35-1000,Supervisors of Food Preparation and Serving Workers,0.32460,71
+45-2000,Agricultural Workers,0.32386,60
+39-5000,Personal Appearance Workers,0.31288,92
+43-9000,Other Office and Administrative Support Workers,0.30648,195
+51-4000,Metal Workers and Plastic Workers,0.29838,52
+33-3000,Law Enforcement Workers,0.29812,46
+39-3000,Entertainment Attendants and Related Workers,0.29613,32
+47-2000,Construction Trades Workers,0.28552,436
+41-2000,Retail Sales Workers,0.24586,546
+29-2000,Health Technologists and Technicians,0.23883,121
+39-9000,Other Personal Care and Service Workers,0.21558,124
+33-9000,Other Protective Service Workers,0.20875,81
+53-7000,Material Moving Workers,0.19704,263
+35-3000,Food and Beverage Serving Workers,0.19528,265
+53-3000,Motor Vehicle Operators,0.19047,193
+35-9000,Other Food Preparation and Serving Related Workers,0.18965,65
+51-8000,Plant and System Operators,0.18506,25
+35-2000,Cooks and Food Preparation Workers,0.17703,201
+31-9000,Other Healthcare Support Occupations,0.17091,96
+37-3000,Grounds Maintenance Workers,0.16831,57
+37-2000,Building Cleaning and Pest Control Workers,0.12390,195
+37-1000,Supervisors of Building and Grounds Cleaning and Maintenance Workers,0.12275,36
+51-3000,Food Processing Workers,0.10003,40
+39-2000,Animal Care and Service Workers,0.07995,29
+23-1000,"Lawyers, Judges, and Related Workers",0.7069224119186401,57
+49-2000,"Electrical and Electronic Equipment Mechanics, Installers, and Repairers",0.6386368870735168,71
+25-4000,"Librarians, Curators, and Archivists",0.6143382787704468,27
+11-2000,"Advertising, Marketing, Promotions, Public Relations, and Sales Managers",0.5966372489929199,211
+27-2000,"Entertainers and Performers, Sports and Related Workers",0.5462092161178589,239
+19-4000,"Life, Physical, and Social Science Technicians",0.5358914732933044,38
+25-2000,"Preschool, Elementary, Middle, Secondary, and Special Education Teachers",0.5323061943054199,417
+41-3000,"Sales Representatives, Services",0.5177192091941833,126
+17-3000,"Drafters, Engineering Technicians, and Mapping Technicians",0.48934054374694824,67
+41-4000,"Sales Representatives, Wholesale and Manufacturing",0.45456433296203613,51
+17-1000,"Architects, Surveyors, and Cartographers",0.4375544488430023,21
+21-1000,"Counselors, Social Workers, and Other Community and Social Service Specialists",0.42046642303466797,254
+49-3000,"Vehicle and Mobile Equipment Mechanics, Installers, and Repairers",0.41960522532463074,87
+51-6000,"Textile, Apparel, and Furnishings Workers",0.31918033957481384,69
+49-9000,"Other Installation, Maintenance, and Repair Occupations",0.26927241683006287,152
+43-5000,"Material Recording, Scheduling, Dispatching, and Distributing Workers",0.23524853587150574,158
+31-1100,"Home Health and Personal Care Aides; and Nursing Assistants, Orderlies, and Psychiatric Aides",0.2157723754644394,454
+47-3000,"Helpers, Construction Trades",0.1497885286808014,28
