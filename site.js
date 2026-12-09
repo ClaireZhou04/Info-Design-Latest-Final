@@ -196,7 +196,7 @@ $('#reveal').onclick = () => {
   const estimate = item.adoption_rate * 100;
   const prediction = Number(guess.value) * 10;
   const heading = document.createElement('strong');
-  heading.textContent = item.soc_name + ' · ' + percent(estimate);
+  heading.textContent = `${item.soc_name} · ${percent(estimate)} report using GenAI for work`;
   const comparison = document.createElement('p');
   const difference = prediction - estimate;
   const direction = difference > 0 ? 'higher' : 'lower';
@@ -213,7 +213,10 @@ $('#reveal').onclick = () => {
   const rps = document.createElement('a');
   rps.href = 'https://sites.google.com/view/covid-rps/data';
   rps.textContent = 'RPS occupation index';
-  source.append(rps, ` · Aug 2025–May 2026 · ${count(item.number_observations)} unweighted respondent observations`);
+  source.append(rps, ' · Aug 2025–May 2026');
+  const observations = document.createElement('p');
+  observations.className = 'source';
+  observations.textContent = `${count(item.number_observations)} unweighted RPS respondent observations`;
   const icons = Array.from({length: 10}, (_, index) => {
     const fraction = Math.max(0, Math.min(1, estimate / 10 - index));
     const icon = svgElement('svg', {viewBox: '0 0 24 37', 'data-fraction': fraction});
@@ -224,7 +227,7 @@ $('#reveal').onclick = () => {
   $('#estimate-people').replaceChildren(...icons);
   $('#result').hidden = false;
   const details = $('#estimate-details');
-  details.replaceChildren(heading, comparison, source, pictogram);
+  details.replaceChildren(heading, comparison, source, observations, pictogram);
   if (item.number_observations < 50) {
     const warning = document.createElement('p');
     warning.className = 'note';
@@ -317,11 +320,14 @@ function showSwarmDetail(code) {
   const title = document.createElement('h3');
   title.textContent = item.soc_name;
   const stats = document.createElement('p');
-  stats.textContent = `${percent(item.adoption_rate * 100)} GenAI use · ${count(item.number_observations)} unweighted RPS respondent observations`;
+  stats.textContent = `${percent(item.adoption_rate * 100)} report using GenAI for work`;
+  const observations = document.createElement('p');
+  observations.className = 'source';
+  observations.textContent = `${count(item.number_observations)} unweighted RPS respondent observations`;
   const classification = document.createElement('p');
   classification.className = 'source';
   classification.textContent = `${code} · ${socMajors[majorFor(item)]}${code === quizCode ? ' · Quiz selection' : ''}`;
-  detail.replaceChildren(title, stats, classification);
+  detail.replaceChildren(title, stats, observations, classification);
   if (item.number_observations < 50) {
     const warning = document.createElement('p');
     warning.className = 'note';
@@ -383,7 +389,7 @@ function drawSwarm() {
     const [, color] = colorGroups.find(([, , majors]) => majors.includes(majorFor(item)));
     const dot = svgElement('circle', {
       cx, cy, r: dotRadius, fill: color, tabindex: '0', role: 'button', class: 'swarm-dot',
-      'data-code': code, 'aria-label': `${item.soc_name}, ${percent(item.adoption_rate * 100)}, ${count(item.number_observations)} unweighted RPS respondent observations`
+      'data-code': code, 'aria-label': `${item.soc_name}, ${percent(item.adoption_rate * 100)} report using GenAI for work, ${count(item.number_observations)} unweighted RPS respondent observations`
     });
     dot.onpointerenter = dot.onfocus = () => showSwarmDetail(code);
     dot.onpointerleave = dot.onblur = () => showSwarmDetail(swarmSelection);
