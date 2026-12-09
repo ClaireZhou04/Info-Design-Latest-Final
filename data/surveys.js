@@ -804,7 +804,7 @@ const surveys = {
     ]}
   ],
   savings: [
-    ["Extra time", 4],
+    ["AI required extra time", 4],
     ["No time saved", 10],
     ["Under 1 hour", 25],
     ["1–2 hours", 31],

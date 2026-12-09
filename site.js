@@ -2,6 +2,7 @@
 const svgNS = 'http://www.w3.org/2000/svg';
 const percent = (n) => n.toFixed(1) + '%';
 const count = (n) => n.toLocaleString('en-US');
+const smallObservationNote = 'Small observation count. Interpret this estimate with care.';
 
 const sectionMenu = $('.section-menu');
 const compactNavigation = matchMedia('(max-width: 979px)');
@@ -227,7 +228,7 @@ $('#reveal').onclick = () => {
   if (item.number_observations < 50) {
     const warning = document.createElement('p');
     warning.className = 'note';
-    warning.textContent = 'Small observation count. Interpret this estimate with care.';
+    warning.textContent = smallObservationNote;
     details.append(warning);
   }
 };
@@ -321,6 +322,12 @@ function showSwarmDetail(code) {
   classification.className = 'source';
   classification.textContent = `${code} · ${socMajors[majorFor(item)]}${code === quizCode ? ' · Quiz selection' : ''}`;
   detail.replaceChildren(title, stats, classification);
+  if (item.number_observations < 50) {
+    const warning = document.createElement('p');
+    warning.className = 'note';
+    warning.textContent = smallObservationNote;
+    detail.append(warning);
+  }
 }
 
 function selectSwarmDot(code) {
@@ -376,7 +383,7 @@ function drawSwarm() {
     const [, color] = colorGroups.find(([, , majors]) => majors.includes(majorFor(item)));
     const dot = svgElement('circle', {
       cx, cy, r: dotRadius, fill: color, tabindex: '0', role: 'button', class: 'swarm-dot',
-      'data-code': code, 'aria-label': `${item.soc_name}, ${percent(item.adoption_rate * 100)}, ${count(item.number_observations)} RPS observations`
+      'data-code': code, 'aria-label': `${item.soc_name}, ${percent(item.adoption_rate * 100)}, ${count(item.number_observations)} unweighted RPS respondent observations`
     });
     dot.onpointerenter = dot.onfocus = () => showSwarmDetail(code);
     dot.onpointerleave = dot.onblur = () => showSwarmDetail(swarmSelection);
@@ -414,7 +421,12 @@ table('#swarm-table', ['Occupational group', 'GenAI use', 'Observations'],
 
 const industry = $('#industry');
 for (const {name} of surveys.industries) industry.add(new Option(name));
-const frequencyLabels = ['Daily', 'Weekly, below daily', 'Yearly, below weekly', 'Below yearly threshold'];
+const frequencyLabels = [
+  'Daily',
+  'A few times a week or more, but not daily',
+  'A few times a year or more, but below a few times a week',
+  'Less than a few times a year or never'
+];
 const frequencyColors = ['#6eaaa1', '#adcbd9', '#d4e4ce', '#e6dadb'];
 function updateIndustry() {
   const {name, thresholds: [daily, weekly, yearly]} = surveys.industries.find((row) => row.name === industry.value);
@@ -483,7 +495,7 @@ function updateTask() {
   if (record.number_observations < 50) {
     const note = document.createElement('p');
     note.className = 'note';
-    note.textContent = 'Small observation count. Interpret this estimate with care.';
+    note.textContent = smallObservationNote;
     $('#task-result').append(note);
   }
 }

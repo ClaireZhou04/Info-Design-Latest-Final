@@ -147,7 +147,8 @@ output { font-weight: bold; }
 .treemap { display: grid; height: clamp(225px, 28vw, 335px); border: 1px solid #859991; border-radius: 10px; overflow: hidden; }
 .treemap-column { display: grid; min-width: 0; min-height: 0; }
 .treemap-cell { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 0; padding: .25rem; text-align: center; line-height: 1.15; box-shadow: inset 0 0 0 .5px #657e7380; }
-.treemap-cell strong { font-size: 1.32rem; }
+.treemap-cell span { font-size: .82rem; overflow-wrap: anywhere; }
+.treemap-cell strong { font-size: 1.32rem; line-height: 1.05; }
 .stack-chart { margin: .95rem 0 .4rem; }
 .stack-labels { display: grid; grid-template-columns: repeat(var(--segments), minmax(0, 1fr)); list-style: none; text-align: center; padding: 0; margin: 0; gap: .3rem; line-height: 1.22; font-size: .9rem; align-items: end; }
 .stack-labels li { display: grid; gap: .15rem; }
@@ -182,7 +183,7 @@ output { font-weight: bold; }
 .task-detail h3:not(:first-child) { margin-top: .75rem; }
 .task-name { margin-top: .65rem; }
 .reflection { display: grid; grid-template-columns: minmax(0, 82ch) minmax(0, 1fr); align-items: end; gap: 1rem; margin-top: 4.3rem; padding: 1.25rem 0 110px; }
-.reflection img { justify-self: end; width: min(100%, 145px); height: auto; opacity: .5; }
+.reflection img { justify-self: end; width: min(100%, 294px); height: auto; opacity: .5; }
 footer { border-top: 1px solid #e1e6df; padding: 1.2rem 0 1.5rem; }
 #sources { color: #595959; }
 #sources .note, #sources a { color: inherit; }
