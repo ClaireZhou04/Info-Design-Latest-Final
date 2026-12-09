@@ -5,6 +5,6 @@ This website explores how people use AI at work, including differences across oc
 
 [View the website](https://clairezhou04.github.io/Info-Design-Latest-Final/)
 
-Data comes from RPS, Gallup, and the U.S. Census Bureau. Sources and methods are listed in [data-methods.md](documentation/data-methods.md).
+Data comes from RPS, Gallup, and the U.S. Census Bureau.
 
 Built with HTML, CSS, and JavaScript, with help from Codex for coding and revisions.
