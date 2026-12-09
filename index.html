@@ -31,9 +31,9 @@
     <section id="intro" class="intro">
       <div>
         <h2>Why I started asking</h2>
-        <p>This summer, I worked as a front-end development intern in an AI exploration department. AI agents were part of my everyday workflow, helping me develop interfaces and revise code. Development was only one part of the job; I also needed to communicate with other departments.</p>
+        <p>This summer, I worked as a front-end development intern in an AI exploration department. AI agents were part of my everyday workflow, helping me develop interfaces and revise code.</p>
         <p>In my family, I noticed different uses of AI. My father, a chief technology officer, enjoys building small tools with AI agents outside work. My mother, an HR director, uses AI to prepare charts and review data, while still conducting interviews and making personnel decisions herself.</p>
-        <p>These experiences made me question what an “AI usage rate” actually tells us. Does it describe occasional assistance, a daily habit, or a change in how a specific task is completed?</p>
+        <p>These experiences made me wonder: How does AI use vary across occupations, and how is it affecting different industries?</p>
       </div>
       <ul class="observations">
         <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="8" width="26" height="19" rx="2"/><path d="M7 27 3 32h34l-4-5M16 30h8"/></svg><span><em>My internship</em> — AI-assisted development</span></li>
@@ -43,13 +43,13 @@
     </section>
     <noscript><p>Enable JavaScript to view the survey charts and interactions.</p></noscript>
     <section id="trend" class="chapter">
-      <h2><span class="number">01.</span> How has workplace GenAI use changed?</h2>
+      <h2><span class="number">01.</span> How has GenAI use at work changed in the U.S.?</h2>
       <div class="split">
         <div>
-          <p>Workplace GenAI use rose from 33.3% in Q3 2024 to 40.5% in Q3 2026, reaching a peak of 45.2% in Q2 2026. The overall increase shows wider adoption, but it does not tell us how often workers use it or which tasks they use it for.</p>
+          <p>Among employed U.S. adults ages 18–64, reported GenAI use for work rose from 33.3% in Q3 2024 to 40.5% in Q3 2026, reaching a peak of 45.2% in Q2 2026. This overall increase does not tell us how often workers use it or which tasks they use it for.</p>
         </div>
         <figure>
-          <figcaption>Share using GenAI for work</figcaption>
+          <figcaption>Share of employed U.S. adults ages 18–64 who report using GenAI for work</figcaption>
           <div id="trend-chart"></div>
           <p class="source"><a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">RPS / FRED</a> · Q3 2024–Q3 2026</p>
           <details><summary>Quarterly values</summary><div id="trend-table"></div></details>
@@ -61,18 +61,12 @@
       <div class="split">
         <div>
           <p>Choose an occupation, then guess how many out of ten workers use GenAI.</p>
-          <p class="note">This is the share of workers reporting GenAI use for their jobs, not the share of their working time.</p>
           <p class="source"><a href="https://sites.google.com/view/covid-rps/data">RPS occupation index</a> · Aug 2025–May 2026 · Workers in the selected SOC minor group</p>
         </div>
         <div class="quiz">
-          <p id="accessory-label" class="note">Drag an accessory onto the figure, or select it.</p>
+          <p class="note">Choose an icon, or select an occupation from the list.</p>
           <div id="accessories" class="accessories" aria-label="Occupation shortcuts"></div>
-          <div id="drop-zone" class="drop-zone">
-            <div id="avatar" aria-hidden="true"></div>
-          </div>
           <div class="picker">
-            <label for="occupation-search">Search occupations</label>
-            <input id="occupation-search" type="search" placeholder="Name or SOC code" autocomplete="off" aria-controls="occupation">
             <label for="occupation">Occupation</label>
             <select id="occupation"></select>
             <p id="selected-occupation" class="source"></p>
@@ -91,9 +85,8 @@
     </section>
     <section id="occupations" class="chapter">
       <h2><span class="number">03.</span> How does GenAI use vary across occupations?</h2>
-      <p class="chapter-description">Each dot represents an occupational group. Its height shows the share of workers reporting GenAI use for their jobs.</p>
+      <p class="chapter-description">Dot height shows the share of workers reporting GenAI use for their jobs.</p>
       <div class="chart-controls">
-        <label>Find an occupation <input id="swarm-search" type="search" placeholder="Name or SOC code" autocomplete="off" aria-controls="swarm-chart"></label>
         <label>SOC major group <select id="swarm-group"><option value="">All major groups</option></select></label>
       </div>
       <figure class="chart-with-detail">
@@ -102,7 +95,7 @@
           <div id="swarm-detail" aria-live="polite"></div>
           <p id="swarm-count" class="note" role="status"></p>
           <ul id="swarm-key" class="chart-key" aria-label="Color groups"></ul>
-          <p class="note">Horizontal spacing separates dots. Each dot has the same size.</p>
+          <p class="note">Each dot represents one occupational group. Horizontal spacing prevents overlap.</p>
         </figcaption>
       </figure>
       <p class="source"><a href="https://sites.google.com/view/covid-rps/data">RPS occupation index</a> · Aug 2025–May 2026 · 75 published SOC minor-group estimates</p>
@@ -162,10 +155,10 @@
       </figure>
     </section>
     <section class="reflection" id="conclusion">
-      <h2>Conclusion</h2>
-      <p>Reporting AI use does not necessarily mean using it every day. Among college and university employees, 70% reported using AI at least a few times a year, but only 16% used it daily.</p>
-      <p>GenAI use also varies across work activities. In the RPS data, the adoption rate was 30.0% for reasoning and decision-making activities, compared with 9.6% for physical and manual activities.</p>
-      <p>Together, these findings show why a single adoption rate is not enough to describe AI use at work. We also need to ask how often people use it and which activities they use it for.</p>
+      <div>
+        <h2>Conclusion</h2>
+        <p>AI use at work varies by frequency and task: among college and university employees, 70% reported using AI at least a few times a year, but only 16% used it daily. In the RPS data, GenAI adoption was highest for reasoning and decision-making activities at 30.0%, compared with 9.6% for physical and manual activities. Understanding workplace AI use requires looking beyond occupation to how often people use it and what they use it for.</p>
+      </div>
       <img src="botanical.svg" width="620" height="440" alt="" loading="lazy">
     </section>
     <footer id="sources">
