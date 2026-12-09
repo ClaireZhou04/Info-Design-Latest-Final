@@ -3,6 +3,21 @@ const svgNS = 'http://www.w3.org/2000/svg';
 const percent = (n) => n.toFixed(1) + '%';
 const count = (n) => n.toLocaleString('en-US');
 
+const sectionMenu = $('.section-menu');
+const compactNavigation = matchMedia('(max-width: 979px)');
+const syncNavigation = () => { sectionMenu.open = !compactNavigation.matches; };
+compactNavigation.addEventListener('change', syncNavigation);
+syncNavigation();
+sectionMenu.addEventListener('click', (event) => {
+  if (compactNavigation.matches && event.target.closest('nav a')) sectionMenu.open = false;
+});
+sectionMenu.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && compactNavigation.matches && sectionMenu.open) {
+    sectionMenu.open = false;
+    sectionMenu.querySelector('summary').focus();
+  }
+});
+
 function svgElement(tag, attributes, label) {
   const element = document.createElementNS(svgNS, tag);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
