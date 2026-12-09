@@ -1,4 +1,4 @@
-// Source and extraction notes are in documentation/Source_Claim_Audit_Final.md.
+// Sources and field definitions: documentation/data-methods.md.
 const surveys = {
   quarters: [
     ["2024-07-01", 33.2712831356],
@@ -89,6 +89,7 @@ const surveys = {
     {"soc_code": "39-2000", "soc_name": "Animal Care and Service Workers", "adoption_rate": 0.07995352149009705, "number_observations": 29}
   ],
   industries: [
+    {"name": "All U.S. employees", "thresholds": [16, 32, 53]},
     {"name": "Technology", "thresholds": [44, 67, 84]},
     {"name": "Finance", "thresholds": [29, 54, 76]},
     {"name": "Professional Services", "thresholds": [24, 46, 68]},

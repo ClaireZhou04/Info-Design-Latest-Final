@@ -2,19 +2,35 @@
 
 Xinyao Zhou · Information Design
 
-A static, English-language website about how U.S. workers use AI. The page moves from a personal introduction through adoption over time, an occupation prediction, industry frequency, activity-level adoption, and reported time savings.
+How do people use AI at work? This site follows four measures: whether workers use AI, how often they use it, which activities they use it for, and how much time they estimate it saves.
 
-## Local preview
+In Gallup’s August 2026 survey, 70% of college and university employees reported using AI at work at least a few times a year, and 16% reported daily use. In the Real-Time Population Survey, estimated GenAI use was 30.0% for reasoning and decision-making activities and 9.6% for physical and manual activities. One overall adoption rate leaves out both frequency and the kind of work involved.
 
-Open `index.html` directly in a browser. You can also run `python -m http.server 8000` from the project folder and visit <http://localhost:8000/>. The project uses HTML, CSS, SVG, and classic JavaScript. Local assets use relative URLs, so the same files work under a GitHub Pages project subpath. No build step or live data request is needed.
+## Explore the site
 
-## Project files
+1. **Quarterly trend** — Nine quarters of RPS workplace GenAI adoption and a table of exact values.
+2. **Occupation quiz** — Pick a group using a searchable list or an accessory, make a prediction, then compare it with the survey estimate.
+3. **Occupation beeswarm** — Explore 75 SOC minor groups with search, a major-group filter and a data table. The chart carries over the quiz selection.
+4. **Workplace AI frequency** — Compare mutually exclusive frequency groups for all U.S. employees or one of ten industries in an area-based treemap.
+5. **Work activities** — Open any of nine categories in the rose chart and search its detailed activities.
+6. **Estimated time savings** — See how prior-week AI users answered a question about how long their work would have taken without AI.
 
-- `index.html` holds the narrative, methods and chart containers. `style.css` holds the layout and responsive presentation. `botanical.svg` is the decorative illustration.
-- `site.js` renders the chart geometry, data tables and interactions. `data/surveys.js` is the browser snapshot of the source values. The existing occupation and Gallup CSVs are retained as reference exports.
-- [Current source audit](documentation/Source_Claim_Audit_Final.md) documents exact inputs and transformations.
-- [Archived source audit](documentation/Source_Claim_Audit_Archive.md) describes the previous site and its figure counts. The former page remains in Git history on the original branch. The PNG under `charts/` is a legacy reference and is not part of the redesign.
+## Run locally
 
-## Course requirements to confirm
+Open `index.html` directly, or run this command in the project directory and visit <http://localhost:8000/>.
 
-The archived audit refers to at least seven figures and twelve sources. The repository contains no assignment sheet that confirms those are the current requirements. The redesign has five visuals across five numbered chapters, counting the occupation pictogram as one visual, and seven primary resource links in Sources and methods. Several links share a survey program. If the earlier minimums still apply, confirm with the instructor how the interactive pictogram and distinct publications in the same survey program count, and whether the required structure permits adding figures and sources.
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+The site uses HTML, CSS, SVG and vanilla JavaScript. All required assets are local and use relative paths. There is no build step.
+
+**GitHub Pages:** [AI at Work](https://clairezhou04.github.io/Info-Design-Latest-Final/)
+
+## Data and methods
+
+[`data/surveys.js`](data/surveys.js) contains the data used by the browser. See [Data and methods](documentation/data-methods.md) for original sources, survey populations, field definitions and chart calculations.
+
+## Making the site
+
+Xinyao Zhou framed the research question, supplied the personal account and conclusion, and directed the visual design. Codex helped prototype the visuals, implement the site and refine explanatory copy. Data checks compared the plotted RPS estimates with the published workbooks, the quarterly series with FRED, the frequency thresholds with Gallup’s tables, and the time-saving shares with the Census report.
