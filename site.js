@@ -461,6 +461,35 @@ function updateIndustry() {
 }
 industry.onchange = updateIndustry;
 updateIndustry();
+
+const industryComparison = surveys.industries
+  .filter(({name}) => name !== 'All U.S. employees')
+  .map(({name, thresholds}) => ({name, daily: thresholds[0], yearly: thresholds[2]}))
+  .sort((a, b) => b.yearly - a.yearly);
+
+for (const {name, daily, yearly} of industryComparison) {
+  const row = document.createElement('div');
+  row.className = 'dumbbell-row';
+  const label = document.createElement('span');
+  label.textContent = name;
+  const plot = document.createElement('div');
+  plot.className = 'dumbbell-plot';
+  plot.style.setProperty('--daily', daily + '%');
+  plot.style.setProperty('--yearly', yearly + '%');
+  for (const [value, colorClass] of [[daily, 'daily-dot'], [yearly, 'yearly-dot']]) {
+    const dot = document.createElement('span');
+    dot.className = 'dumbbell-dot ' + colorClass;
+    const valueLabel = document.createElement('span');
+    valueLabel.textContent = value + '%';
+    dot.append(valueLabel);
+    plot.append(dot);
+  }
+  row.append(label, plot);
+  $('#industry-dumbbells').append(row);
+}
+table('#industry-comparison-table', ['Industry', 'Daily', 'At least a few times a year'],
+  industryComparison.map(({name, daily, yearly}) => [name, daily + '%', yearly + '%']));
+
 drawStack('#savings-chart', surveys.savings);
 
 const shortNames = [
