@@ -98,7 +98,6 @@ const accessories = [
 const personShape = '<circle cx="12" cy="6" r="4.6"/><path d="M7 12h10a3 3 0 0 1 3 3v11a1.7 1.7 0 0 1-3.4 0v-9h-1v17a2 2 0 0 1-4 0V24h-1v10a2 2 0 0 1-4 0V17h-1v9a1.7 1.7 0 0 1-3.4 0V15A3 3 0 0 1 7 12Z"/>';
 const person = `<svg viewBox="0 0 24 37" focusable="false">${personShape}</svg>`;
 const occupation = $('#occupation');
-const occupationSearch = $('#occupation-search');
 const occupationByCode = new Map(surveys.occupations.map((item) => [item.soc_code, item]));
 const alphabeticalOccupations = [...surveys.occupations].sort((a, b) => a.soc_name.localeCompare(b.soc_name));
 let quizCode = '15-1200';
@@ -116,58 +115,31 @@ function populatePicker(select, rows, labelKey, valueKey, current) {
   }
   select.disabled = rows.length === 0;
 }
-function filterQuizOccupations() {
-  const matches = alphabeticalOccupations.filter((item) => matchesSearch(occupationSearch.value, item.soc_name, item.soc_code));
-  populatePicker(occupation, matches, 'soc_name', 'soc_code', quizCode);
-}
-occupationSearch.oninput = filterQuizOccupations;
+for (const item of alphabeticalOccupations) occupation.add(new Option(item.soc_name, item.soc_code));
 const shortcuts = [];
-const zone = $('#drop-zone');
 for (const [code, fill, shape] of accessories) {
   const button = document.createElement('button');
   const name = occupationByCode.get(code).soc_name;
   button.type = 'button';
-  button.draggable = true;
   button.dataset.code = code;
   button.setAttribute('aria-label', name);
   button.innerHTML = `<svg viewBox="0 0 64 60" aria-hidden="true" fill="${fill}">${shape}</svg>`;
-  button.onpointerenter = button.onfocus = () => { $('#accessory-label').textContent = name; };
-  button.onpointerleave = button.onblur = () => {
-    $('#accessory-label').textContent = 'Drag an accessory onto the figure, or select it.';
-  };
+  const label = document.createElement('span');
+  label.className = 'occupation-icon-label';
+  label.setAttribute('aria-hidden', 'true');
+  label.textContent = name;
+  button.append(label);
   button.onclick = () => chooseOccupation(code);
-  button.ondragstart = (event) => {
-    event.dataTransfer.setData('application/x-occupation', code);
-    event.dataTransfer.effectAllowed = 'copy';
-  };
-  button.ondragend = () => zone.classList.remove('is-drop-target');
   shortcuts.push(button);
   $('#accessories').append(button);
 }
-zone.ondragover = (event) => {
-  if (!event.dataTransfer.types.includes('application/x-occupation')) return;
-  event.preventDefault();
-  event.dataTransfer.dropEffect = 'copy';
-  zone.classList.add('is-drop-target');
-};
-zone.ondragleave = (event) => {
-  if (!zone.contains(event.relatedTarget)) zone.classList.remove('is-drop-target');
-};
-zone.ondrop = (event) => {
-  event.preventDefault();
-  zone.classList.remove('is-drop-target');
-  const code = event.dataTransfer.getData('application/x-occupation');
-  if (accessories.some(([id]) => id === code)) chooseOccupation(code);
-};
 function chooseOccupation(code) {
+  const changed = quizCode !== code;
   quizCode = code;
+  occupation.value = code;
   $('#selected-occupation').textContent = occupationByCode.get(code).soc_name;
-  occupationSearch.value = '';
-  filterQuizOccupations();
   for (const button of shortcuts) button.setAttribute('aria-pressed', button.dataset.code === code);
-  const accessory = shortcuts.find((button) => button.dataset.code === code)?.firstElementChild;
-  $('#avatar').innerHTML = person;
-  if (accessory) $('#avatar').prepend(accessory.cloneNode(true));
+  if (!changed) return;
   hideEstimate();
   document.dispatchEvent(new Event('quiz-occupation-change'));
 }
@@ -302,7 +274,6 @@ const colorGroups = [
 ];
 const majorFor = (item) => item.soc_code.slice(0, 2);
 const swarm = $('#swarm-chart');
-const swarmSearch = $('#swarm-search');
 const swarmGroup = $('#swarm-group');
 const swarmDots = new Map();
 const swarmLabels = new Map();
@@ -324,7 +295,7 @@ function showSwarmDetail(code) {
   const detail = $('#swarm-detail');
   const item = occupationByCode.get(code);
   if (!item) {
-    detail.textContent = 'No occupations match the current search and filter.';
+    detail.textContent = 'No occupations are available in this group.';
     return;
   }
   const title = document.createElement('h3');
@@ -347,8 +318,7 @@ function filterSwarm() {
   const matching = [];
   for (const item of surveys.occupations) {
     const code = item.soc_code;
-    const visible = (!swarmGroup.value || majorFor(item) === swarmGroup.value) &&
-      matchesSearch(swarmSearch.value, item.soc_name, code);
+    const visible = !swarmGroup.value || majorFor(item) === swarmGroup.value;
     swarmDots.get(code).classList.toggle('filtered-out', !visible);
     swarmLabels.get(code)?.classList.toggle('filtered-out', !visible);
     if (visible) matching.push(code);
@@ -417,11 +387,9 @@ function drawSwarm() {
   swarm.replaceChildren(svg);
   filterSwarm();
 }
-swarmSearch.oninput = filterSwarm;
 swarmGroup.onchange = filterSwarm;
 document.addEventListener('quiz-occupation-change', () => {
   swarmSelection = quizCode;
-  swarmSearch.value = '';
   swarmGroup.value = '';
   if (swarmDots.size) filterSwarm();
 });

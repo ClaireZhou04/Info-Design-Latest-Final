@@ -9,8 +9,8 @@ In Gallup’s August 2026 survey, 70% of college and university employees report
 ## Explore the site
 
 1. **Quarterly trend** — Nine quarters of RPS workplace GenAI adoption and a table of exact values.
-2. **Occupation quiz** — Pick a group using a searchable list or an accessory, make a prediction, then compare it with the survey estimate.
-3. **Occupation beeswarm** — Explore 75 SOC minor groups with search, a major-group filter and a data table. The chart carries over the quiz selection.
+2. **Occupation quiz** — Pick a group using an icon or the full occupation list, make a prediction, then compare it with the survey estimate.
+3. **Occupation beeswarm** — Explore 75 SOC minor groups with a major-group filter and a data table. The chart carries over the quiz selection.
 4. **Workplace AI frequency** — Compare mutually exclusive frequency groups for all U.S. employees or one of ten industries in an area-based treemap.
 5. **Work activities** — Open any of nine categories in the rose chart and search its detailed activities.
 6. **Estimated time savings** — See how prior-week AI users answered a question about how long their work would have taken without AI.
