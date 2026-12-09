@@ -16,7 +16,7 @@
     <div class="nav-inner">
       <a class="brand" href="#top"><span>Xinyao Zhou <i>/</i><br>Information Design</span><strong>AI AT WORK</strong></a>
       <nav aria-label="Main navigation">
-        <a href="#intro">Intro</a><a href="#predict">Predict</a><a href="#explore">Explore</a><a href="#sources">Sources</a>
+        <a href="#intro">Intro</a><a href="#predict">Predict</a><a href="#occupations">Explore</a><a href="#sources">Sources</a>
       </nav>
     </div>
   </header>
@@ -25,19 +25,19 @@
       <div>
         <h1 id="title">How do people<br>use AI at work?</h1>
         <p class="signature">Xinyao Zhou</p>
-        <a class="scroll" href="#intro"><span aria-hidden="true"></span>Scroll to explore</a>
       </div>
       <img class="botanical" src="botanical.svg" alt="" width="620" height="440">
     </section>
     <section id="intro" class="intro">
       <div>
         <h2>Why I started asking</h2>
-        <p>During my internship in China, AI agents became part of my development routine. In my family, I noticed different uses. I wanted to understand what using AI at work actually means.</p>
-        <p class="note">Personal observations, not interviews or measured usage rates.<br>The survey research below focuses on U.S. workers.</p>
+        <p>This summer, I worked as a front-end development intern in an AI exploration department. AI agents were part of my everyday workflow, helping me develop interfaces and revise code. Development was only one part of the job; I also needed to communicate with other departments.</p>
+        <p>In my family, I noticed different uses of AI. My father, a chief technology officer, enjoys building small tools with AI agents outside work. My mother, an HR director, uses AI to prepare charts and review data, while still conducting interviews and making personnel decisions herself.</p>
+        <p>These experiences made me question what an “AI usage rate” actually tells us. Does it describe occasional assistance, a daily habit, or a change in how a specific task is completed?</p>
       </div>
       <ul class="observations">
         <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="8" width="26" height="19" rx="2"/><path d="M7 27 3 32h34l-4-5M16 30h8"/></svg><span><em>My internship</em> — AI-assisted development</span></li>
-        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 5a9 9 0 0 0-9 12L5 28a4 4 0 0 0 6 6l11-11A9 9 0 0 0 34 13l-6 5-6-6 5-7Z"/></svg><span><em>My father</em> — personal tool projects</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 5a9 9 0 0 0-9 12L5 28a4 4 0 0 0 6 6l11-11A9 9 0 0 0 34 13l-6 5-6-6 5-7Z"/></svg><span><em>My father</em> — personal projects outside work</span></li>
         <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="5"/><circle cx="8" cy="17" r="4"/><circle cx="32" cy="17" r="4"/><path d="M12 34v-3a8 8 0 0 1 16 0v3M3 32v-2a6 6 0 0 1 9-5M37 32v-2a6 6 0 0 0-9-5"/></svg><span><em>My mother</em> — charts and data review in HR</span></li>
       </ul>
     </section>
@@ -46,12 +46,12 @@
       <h2><span class="number">01.</span> How has workplace GenAI use changed?</h2>
       <div class="split">
         <div>
-          <p>The share changes over time, but it does not rise every quarter.</p>
-          <p class="source"><a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">RPS / FRED</a> · Q3 2024–Q3 2026 · Employed U.S. adults ages 18–64</p>
+          <p>Workplace GenAI use rose from 33.3% in Q3 2024 to 40.5% in Q3 2026, reaching a peak of 45.2% in Q2 2026. The overall increase shows wider adoption, but it does not tell us how often workers use it or which tasks they use it for.</p>
         </div>
         <figure>
           <figcaption>Share using GenAI for work</figcaption>
           <div id="trend-chart"></div>
+          <p class="source"><a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">RPS / FRED</a> · Q3 2024–Q3 2026</p>
           <details><summary>Quarterly values</summary><div id="trend-table"></div></details>
         </figure>
       </div>
@@ -61,39 +61,70 @@
       <div class="split">
         <div>
           <p>Choose an occupation, then guess how many out of ten workers use GenAI.</p>
-          <p class="note">Workers using AI, not share of working time.</p>
+          <p class="note">This is the share of workers reporting GenAI use for their jobs, not the share of their working time.</p>
           <p class="source"><a href="https://sites.google.com/view/covid-rps/data">RPS occupation index</a> · Aug 2025–May 2026 · Workers in the selected SOC minor group</p>
         </div>
         <div class="quiz">
-          <p class="note">Drag an accessory onto the figure, or select it.</p>
+          <p id="accessory-label" class="note">Drag an accessory onto the figure, or select it.</p>
           <div id="accessories" class="accessories" aria-label="Occupation shortcuts"></div>
           <div id="drop-zone" class="drop-zone">
             <div id="avatar" aria-hidden="true"></div>
+          </div>
+          <div class="picker">
+            <label for="occupation-search">Search occupations</label>
+            <input id="occupation-search" type="search" placeholder="Name or SOC code" autocomplete="off" aria-controls="occupation">
             <label for="occupation">Occupation</label>
             <select id="occupation"></select>
+            <p id="selected-occupation" class="source"></p>
           </div>
-          <div id="people" class="people" aria-hidden="true"></div>
+          <div id="people" class="people" role="group" aria-label="Set prediction by number of workers"></div>
           <label class="guess-label" for="guess">Your prediction: <output id="guess-value" for="guess">5 out of 10</output></label>
           <div class="range"><span aria-hidden="true">0</span><input id="guess" type="range" min="0" max="10" step="1" value="5"><span aria-hidden="true">10</span></div>
           <button id="reveal" class="primary" type="button">Reveal survey estimate</button>
-          <div id="result" role="status"></div>
+          <div id="result" hidden>
+            <p class="guess-label">Survey estimate</p>
+            <div id="estimate-people" class="people" aria-hidden="true"></div>
+            <div id="estimate-details" role="status"></div>
+          </div>
         </div>
       </div>
     </section>
-    <section id="explore" class="chapter">
-      <h2><span class="number">03.</span> How often do workers use AI?</h2>
-      <p class="note">Select an industry to compare its usage pattern.</p>
-      <div id="industries" class="industry-options" aria-label="Industry shortcuts"></div>
-      <div class="industry-select"><label for="industry">All industries</label> <select id="industry"></select></div>
-      <figure>
-        <figcaption id="industry-caption"></figcaption>
-        <div id="frequency-chart" class="stack-chart"></div>
-        <p id="industry-summary" class="note" aria-live="polite"></p>
-        <p class="source"><a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx">Gallup</a> · Q3 2026 (August) · U.S. employees ages 18+ in the selected industry · Broad AI definition</p>
+    <section id="occupations" class="chapter">
+      <h2><span class="number">03.</span> How does GenAI use vary across occupations?</h2>
+      <p class="chapter-description">Each dot represents an occupational group. Its height shows the share of workers reporting GenAI use for their jobs.</p>
+      <div class="chart-controls">
+        <label>Find an occupation <input id="swarm-search" type="search" placeholder="Name or SOC code" autocomplete="off" aria-controls="swarm-chart"></label>
+        <label>SOC major group <select id="swarm-group"><option value="">All major groups</option></select></label>
+      </div>
+      <figure class="chart-with-detail">
+        <div id="swarm-chart"></div>
+        <figcaption class="chart-detail">
+          <div id="swarm-detail" aria-live="polite"></div>
+          <p id="swarm-count" class="note" role="status"></p>
+          <ul id="swarm-key" class="chart-key" aria-label="Color groups"></ul>
+          <p class="note">Horizontal spacing separates dots. Each dot has the same size.</p>
+        </figcaption>
       </figure>
+      <p class="source"><a href="https://sites.google.com/view/covid-rps/data">RPS occupation index</a> · Aug 2025–May 2026 · 75 published SOC minor-group estimates</p>
+      <details><summary>All occupation rates and observation counts</summary><div id="swarm-table"></div></details>
+      <p class="chapter-description chart-takeaway">Occupational averages show differences between groups, but they do not explain which activities people use AI for.</p>
+    </section>
+    <section id="explore" class="chapter">
+      <h2><span class="number">04.</span> How often do workers use AI?</h2>
+      <div class="industry-select"><label for="industry">Employee group</label> <select id="industry"></select></div>
+      <figure class="chart-with-detail">
+        <div id="frequency-chart" class="treemap" aria-hidden="true"></div>
+        <figcaption class="chart-detail">
+          <h3 id="industry-caption"></h3>
+          <ul id="frequency-key" class="chart-key"></ul>
+          <p id="industry-summary" aria-live="polite"></p>
+          <p class="source"><a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx">Gallup</a> · August 2026 · U.S. employees in the selection · Broad AI definition</p>
+        </figcaption>
+      </figure>
+      <p class="chapter-description chart-takeaway">Among college and university employees, 70% reported using AI at least a few times a year, but only 16% used it daily. Reporting AI use does not necessarily mean using it every day.</p>
     </section>
     <section id="activities" class="chapter">
-      <h2><span class="number">04.</span> Which work activities involve AI most often?</h2>
+      <h2><span class="number">05.</span> Which work activities have the highest GenAI use rates?</h2>
       <p class="note">Select a category to explore its tasks.</p>
       <figure>
         <div class="rose-layout">
@@ -102,10 +133,16 @@
             <div id="mobile-categories" aria-label="Work activity categories"></div>
           </div>
           <div id="task-detail" class="task-detail">
-            <h3 id="category"></h3>
-            <p id="category-rate" class="source"></p>
-            <label for="task">Detailed activity</label>
-            <select id="task"></select>
+            <h3>Category overview</h3>
+            <p id="category" class="task-name"></p>
+            <p id="category-rate"></p>
+            <h3>Explore a specific activity</h3>
+            <div class="picker">
+              <label for="task-search">Search this category</label>
+              <input id="task-search" type="search" autocomplete="off" aria-controls="task">
+              <label for="task">Select an activity</label>
+              <select id="task"></select>
+            </div>
             <div id="task-result" aria-live="polite"></div>
           </div>
         </div>
@@ -113,32 +150,34 @@
         <p class="source"><a href="https://sites.google.com/view/covid-rps/data">RPS work-activity index</a> · Aug 2025–May 2026 · Survey-weighted observations of activities workers performed</p>
         <details><summary>Work activity rates and observation counts</summary><div id="activity-table"></div></details>
       </figure>
+      <p class="chapter-description chart-takeaway">The adoption rate was 30.0% for reasoning and decision-making activities, compared with 9.6% for physical and manual activities.</p>
     </section>
     <section id="savings" class="chapter">
-      <h2><span class="number">05.</span> How much time do workers think AI saves them?</h2>
+      <h2><span class="number">06.</span> How much time do workers think AI saves them?</h2>
+      <p class="chapter-description">Workers estimated how many additional hours they would have needed to complete their work without AI.</p>
       <figure>
         <div id="savings-chart" class="stack-chart"></div>
         <figcaption class="note">Width represents respondents, not hours.<br>Reported time savings are not measured productivity.</figcaption>
         <p class="source"><a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">U.S. Census Bureau · HTOPS</a> · March 2026 · U.S. workers who used AI at work in the previous week</p>
       </figure>
     </section>
-    <section class="reflection">
-      <h2>What I learned</h2>
-      <p>My internship showed me one way of working with AI. The data reminded me that using AI, using it often, and changing a task are different things.</p>
-      <p class="thesis">To understand AI at work, look at the task behind the job title.</p>
-      <p>Think of one task you do. Which step would you give to AI?</p>
+    <section class="reflection" id="conclusion">
+      <h2>Conclusion</h2>
+      <p>Reporting AI use does not necessarily mean using it every day. Among college and university employees, 70% reported using AI at least a few times a year, but only 16% used it daily.</p>
+      <p>GenAI use also varies across work activities. In the RPS data, the adoption rate was 30.0% for reasoning and decision-making activities, compared with 9.6% for physical and manual activities.</p>
+      <p>Together, these findings show why a single adoption rate is not enough to describe AI use at work. We also need to ask how often people use it and which activities they use it for.</p>
       <img src="botanical.svg" width="620" height="440" alt="" loading="lazy">
     </section>
     <footer id="sources">
       <h2>Sources and methods</h2>
       <p class="note">Survey dates, populations and AI definitions differ.</p>
       <div class="methods">
-        <div><h3>01 · Quarterly adoption</h3><p><a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">FRED · RPS adoption rate for work</a>. All nine quarters from Q3 2024 through Q3 2026. Rates are not seasonally adjusted. Labels round to one decimal; positions use the published values.</p></div>
-        <div><h3>02 · Occupation estimates</h3><p><a href="https://docs.google.com/spreadsheets/d/1_JfNtZVoBi5W_jHEJ1UOs2rhHYRtLXGM/edit">RPS · Occupation adoption index</a>. The 75 published SOC minor-group estimates pool four waves (Aug and Nov 2025, Feb and May 2026). Cells with fewer than 20 unweighted observations are suppressed.</p></div>
-        <div><h3>03 · Industry frequency</h3><p><a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx">Gallup · AI Indicator and survey methods</a> and <a href="https://www.gallup.com/file/education/715805/AI-Use-Trends-by-Industry.xlsx">industry workbook</a>. For August 2026, let D be daily, W a few times a week or more, and Y a few times a year or more. The four disjoint shares are D, W − D, Y − W and 100 − Y. The last share includes everyone outside the yearly threshold.</p></div>
-        <div><h3>04 · Work activity estimates</h3><p><a href="https://docs.google.com/spreadsheets/d/17OI5xRALkN4lDZ1fHw2R9xPJUdDgWyFU/edit">RPS · Work-activity adoption index</a> and <a href="https://www.stlouisfed.org/on-the-economy/2026/sep/what-work-does-generative-ai-do">study methods</a>. The four pooled waves match 02. Each petal uses the published broad rate. Detailed activities are assigned by O*NET code prefix. Counts are unweighted activity observations, and a respondent can contribute multiple observations.</p></div>
-        <div><h3>05 · Estimated time savings</h3><p><a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">Census · AI use at work</a>. In March 2026, prior-week workplace AI users estimated how many additional hours they would have needed without AI. The six rounded shares are from the September 24 revision.</p></div>
-        <div><h3>Reading the measures</h3><p>Adoption counts people within a worker group. Frequency measures how regularly employees report using AI. Task rates use performed activities as their denominator. Time savings are respondents’ estimates. Predicted AI exposure measures potential applicability and is outside the scope of these charts.</p></div>
+        <div><h3>01 · Quarterly adoption</h3><p><a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">FRED · RPS adoption rate for work</a>. All nine quarters from Q3 2024 through Q3 2026 for employed U.S. adults ages 18–64. Rates are not seasonally adjusted. Labels round to one decimal; positions use the published values.</p></div>
+        <div><h3>02–03 · Occupation estimates</h3><p><a href="https://docs.google.com/spreadsheets/d/1_JfNtZVoBi5W_jHEJ1UOs2rhHYRtLXGM/edit">RPS · Occupation adoption index</a>. The survey-weighted share refers to U.S. workers within a selected SOC minor group. The 75 published estimates pool four waves (Aug and Nov 2025, Feb and May 2026). Cells with fewer than 20 unweighted respondent observations are suppressed. Counts describe the sample. Dot colors group <a href="https://www.bls.gov/soc/2018/major_groups.htm">2018 SOC major groups</a> into four display categories, while the filter uses the individual SOC major groups. All dots have equal area.</p></div>
+        <div><h3>04 · Workplace AI frequency</h3><p><a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx">Gallup · AI Indicator and survey methods</a> and <a href="https://www.gallup.com/file/education/715805/AI-Use-Trends-by-Industry.xlsx">industry workbook</a>. Gallup surveyed U.S. employees ages 18+ in August 2026. Let D be daily, W a few times a week or more, and Y a few times a year or more. The four disjoint shares are D, W − D, Y − W and 100 − Y. The overall published thresholds (16%, 32%, 53%) yield 16%, 16%, 21% and 47%. The last share includes everyone outside the yearly threshold.</p></div>
+        <div><h3>05 · Work activity estimates</h3><p><a href="https://docs.google.com/spreadsheets/d/17OI5xRALkN4lDZ1fHw2R9xPJUdDgWyFU/edit">RPS · Work-activity adoption index</a> and <a href="https://www.stlouisfed.org/on-the-economy/2026/sep/what-work-does-generative-ai-do">study methods</a>. The four pooled waves match 02. Each petal uses the workbook's published broad rate. Detailed rates are weighted shares of valid observations of the performed activity for which respondents report using GenAI. Detailed activities are assigned by O*NET code prefix. Counts are unweighted activity observations. A respondent can contribute multiple records to a broad category.</p></div>
+        <div><h3>06 · Estimated time savings</h3><p><a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">Census · AI use at work</a>. In March 2026, U.S. workers who used AI at work in the prior week estimated how many additional hours they would have needed without AI. The six rounded shares are from the September 24 revision. The reported bands include an open-ended category and do not support estimating an average.</p></div>
+        <div><h3>Reading the measures</h3><p>The introduction describes Xinyao Zhou’s personal observations. The statistical charts use U.S. survey data. Adoption measures whether workers report use. Frequency describes how regularly they report using AI at work. Task rates use performed activity observations as the denominator. Time savings are respondents’ estimates. The charts do not measure work volume, time spent using AI, automation or replacement risk.</p><p>Codex assisted with design, implementation, explanatory copy and verification. Xinyao Zhou supplied the personal account and conclusion and directed the design and editorial choices.</p></div>
       </div>
       <p class="credit">Xinyao Zhou <span>/</span> Information Design</p>
     </footer>
