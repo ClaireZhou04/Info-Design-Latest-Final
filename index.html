@@ -171,17 +171,18 @@
       <img src="botanical.svg" width="620" height="440" alt="" loading="lazy">
     </section>
     <footer id="sources">
-      <h2>Sources and methods</h2>
-      <p class="note">Survey dates, populations and AI definitions differ.</p>
-      <div class="methods">
-        <div><h3>01 · Quarterly adoption</h3><p><a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">FRED · RPS adoption rate for work</a>. All nine quarters from Q3 2024 through Q3 2026 for employed U.S. adults ages 18–64. Rates are not seasonally adjusted. Labels round to one decimal; positions use the published values.</p></div>
-        <div><h3>02–03 · Occupation estimates</h3><p><a href="https://docs.google.com/spreadsheets/d/1_JfNtZVoBi5W_jHEJ1UOs2rhHYRtLXGM/edit">RPS · Occupation adoption index</a>. The survey-weighted share refers to U.S. workers within a selected SOC minor group. The 75 published estimates pool four waves (Aug and Nov 2025, Feb and May 2026). Cells with fewer than 20 unweighted respondent observations are suppressed. Counts describe the sample. Dot colors group <a href="https://www.bls.gov/soc/2018/major_groups.htm">2018 SOC major groups</a> into four display categories, while the filter uses the individual SOC major groups. All dots have equal area.</p></div>
-        <div><h3>04 · Workplace AI frequency</h3><p><a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx">Gallup · AI Indicator and survey methods</a> and <a href="https://www.gallup.com/file/education/715805/AI-Use-Trends-by-Industry.xlsx">industry workbook</a>. Gallup surveyed U.S. employees ages 18+ in August 2026. Let D be daily, W a few times a week or more, and Y a few times a year or more. The four disjoint shares are D, W − D, Y − W and 100 − Y. The overall published thresholds (16%, 32%, 53%) yield 16%, 16%, 21% and 47%. The last share includes everyone outside the yearly threshold.</p></div>
-        <div><h3>05 · Work activity estimates</h3><p><a href="https://docs.google.com/spreadsheets/d/17OI5xRALkN4lDZ1fHw2R9xPJUdDgWyFU/edit">RPS · Work-activity adoption index</a> and <a href="https://www.stlouisfed.org/on-the-economy/2026/sep/what-work-does-generative-ai-do">study methods</a>. The four pooled waves match 02. Each petal uses the workbook's published broad rate. Detailed rates are weighted shares of valid observations of the performed activity for which respondents report using GenAI. Detailed activities are assigned by O*NET code prefix. Counts are unweighted activity observations. A respondent can contribute multiple records to a broad category.</p></div>
-        <div><h3>06 · Estimated time savings</h3><p><a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">Census · AI use at work</a>. In March 2026, U.S. workers who used AI at work in the prior week estimated how many additional hours they would have needed without AI. The six rounded shares are from the September 24 revision. The reported bands include an open-ended category and do not support estimating an average.</p></div>
-        <div><h3>Reading the measures</h3><p>The introduction describes Xinyao Zhou’s personal observations. The statistical charts use U.S. survey data. Adoption measures whether workers report use. Frequency describes how regularly they report using AI at work. Task rates use performed activity observations as the denominator. Time savings are respondents’ estimates. The charts do not measure work volume, time spent using AI, automation or replacement risk.</p><p>Codex assisted with design, implementation, explanatory copy and verification. Xinyao Zhou supplied the personal account and conclusion and directed the design and editorial choices.</p></div>
-      </div>
-      <p class="credit">Xinyao Zhou <span>/</span> Information Design</p>
+      <h2>Sources</h2>
+      <ul class="bibliography">
+        <li>Alexander Bick, Adam Blandin, and David Deming. <a href="https://fred.stlouisfed.org/series/RPSGENAIUSAGESHAREWORK">Generative Artificial Intelligence, Adoption Rate for Work: Employed Adults</a> (2024?2026).</li>
+        <li>Real-Time Population Survey. <a href="https://docs.google.com/spreadsheets/d/1_JfNtZVoBi5W_jHEJ1UOs2rhHYRtLXGM/edit">Occupation Adoption Index</a> (2026).</li>
+        <li>U.S. Bureau of Labor Statistics. <a href="https://www.bls.gov/soc/2018/major_groups.htm">Standard Occupational Classification System</a> (2018).</li>
+        <li>Gallup. <a href="https://www.gallup.com/699797/indicator-artificial-intelligence.aspx">Global Indicator: Artificial Intelligence</a> (2026).</li>
+        <li>Gallup. <a href="https://www.gallup.com/file/education/715805/AI-Use-Trends-by-Industry.xlsx">AI Use Trends by Industry</a> (2026).</li>
+        <li>Real-Time Population Survey. <a href="https://docs.google.com/spreadsheets/d/17OI5xRALkN4lDZ1fHw2R9xPJUdDgWyFU/edit">Task Adoption Index</a> (2026).</li>
+        <li>Alexander Bick, Adam Blandin, David Deming, and Tyler Schumacher. <a href="https://www.stlouisfed.org/on-the-economy/2026/sep/what-work-does-generative-ai-do">What Work Does Generative AI Do?</a> (2026).</li>
+        <li>Renee Stepler, U.S. Census Bureau. <a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">About a Third of Workers Who Used AI in the Last Week Said They Completed Tasks One to Two Hours Faster</a> (2026).</li>
+      </ul>
+      <p class="methods-link"><a href="documentation/data-methods.md">Data and methods</a></p>
     </footer>
   </main>
 </body>

@@ -12,7 +12,7 @@ The series covers nine quarters from Q3 2024 through Q3 2026. Each entry records
 
 [RPS · Occupation adoption workbook](https://docs.google.com/spreadsheets/d/1_JfNtZVoBi5W_jHEJ1UOs2rhHYRtLXGM/edit) · [2018 SOC classification](https://www.bls.gov/soc/2018/major_groups.htm)
 
-The quiz and beeswarm use the 75 published SOC minor-group estimates pooled across August and November 2025 and February and May 2026. Records use the exact workbook `soc_code` and `soc_name`. The `adoption_rate` is a proportion from 0 to 1 for U.S. workers in the relevant group. The `number_observations` field counts unweighted respondent observations. Groups with fewer than 20 observations are suppressed. Unpublished estimates are omitted.
+The quiz and beeswarm use the 75 published SOC minor-group estimates pooled across August and November 2025 and February and May 2026. Records use the exact workbook `soc_code` and `soc_name`. The `adoption_rate` is the survey-weighted proportion of U.S. workers in the relevant group who report using GenAI for work. The `number_observations` field counts unweighted respondent observations. Groups with fewer than 20 observations are suppressed. Unpublished estimates are omitted, and both views flag displayed estimates with fewer than 50 observations.
 
 The quiz compares the guess with the full-precision rate before rounding the percentage-point difference. A partially filled figure is illustrative. The beeswarm places every point at its source rate on a 0–100% vertical axis. Horizontal position separates dots. Dot sizes are uniform, and no employment estimates enter the calculation. The SOC major-group filter uses the first two digits of the minor-group code. The legend uses these editorial color groups:
 

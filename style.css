@@ -26,7 +26,7 @@ button, select { min-height: 42px; }
 .nav-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: flex; flex-shrink: 0; align-items: center; gap: 1.25rem; color: var(--ink); text-decoration: none; }
 .brand span { font-size: .78rem; line-height: 1.08; }
-.brand i, .credit span { color: var(--green); }
+.brand i { color: var(--green); }
 .brand strong { border-left: 1px solid var(--line); padding-left: 1.25rem; font-size: 1.16rem; font-weight: 500; white-space: nowrap; }
 .section-menu { margin: 0; font-size: .9rem; }
 .section-menu summary { display: none; }
@@ -44,7 +44,7 @@ h3 { font-size: 1.3rem; }
 .intro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3rem; padding-bottom: 1.5rem; }
 .intro h2, .reflection h2, footer h2 { margin-bottom: .65rem; }
 .intro p { max-width: 62ch; }
-.intro p + p, .methods p + p { margin-top: .75rem; }
+.intro p + p { margin-top: .75rem; }
 .observations { list-style: none; padding: .2rem 0 .2rem 1.75rem; margin: 0; border-left: 1px solid var(--line); display: grid; gap: .8rem; }
 .observations li { display: flex; align-items: center; gap: 1rem; }
 .observations svg { width: 36px; flex: 0 0 36px; stroke: #46636b; fill: none; stroke-width: 1.4; }
@@ -186,12 +186,11 @@ output { font-weight: bold; }
 .reflection img { justify-self: end; width: min(100%, 294px); height: auto; opacity: .5; }
 footer { border-top: 1px solid #e1e6df; padding: 1.2rem 0 1.5rem; }
 #sources { color: #595959; }
-#sources .note, #sources a { color: inherit; }
+#sources a { color: inherit; }
 #sources a { text-decoration: underline; }
 #sources a:hover, #sources a:focus-visible { color: var(--green); }
-.methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.25rem; margin-top: 1rem; font-size: .9rem; }
-.methods h3 { font-size: 1.1rem; margin-bottom: .25rem; }
-.credit { margin-top: 1.35rem; font-size: .85rem; }
+.bibliography { display: grid; gap: .45rem; margin: 0; padding-left: 1.2em; max-width: 85ch; font-size: .9rem; }
+.methods-link { margin-top: 1rem; font-size: .9rem; }
 @media (max-width: 979px) {
   .section-menu summary { display: list-item; padding: .5rem .15rem; }
   .section-menu nav {
@@ -231,7 +230,7 @@ footer { border-top: 1px solid #e1e6df; padding: 1.2rem 0 1.5rem; }
   .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 2.5rem; }
   h1 { font-size: clamp(2.7rem, 9.8vw, 3.7rem); }
   .botanical { width: min(100%, 420px); margin: -1rem auto 0; }
-  .intro, .split, .methods { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .intro, .split { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .intro { padding-bottom: 0; }
   .observations { padding-left: 1rem; }
   .split > div:first-child { padding-top: 0; }
